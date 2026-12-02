@@ -1,0 +1,56 @@
+name: Publish curriculum feed
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curriculum-feed-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate curriculum feed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test publishing rules
+        run: python3 -m unittest discover -s CurriculumFeed/tools -p 'test_*.py' -v
+      - name: Validate every release and immutable Git history
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 CurriculumFeed/tools/feed.py validate --base "$BASE_SHA"
+      - name: Build public files only
+        run: python3 CurriculumFeed/tools/feed.py build "$RUNNER_TEMP/curriculum-site"
+      - name: Upload validated website
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: ${{ runner.temp }}/curriculum-site
+
+  deploy:
+    name: Publish validated curriculum
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: curriculum-feed
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish feed
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

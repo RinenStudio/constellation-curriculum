@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/RinenStudio/constellation-curriculum",
+  "branch": "main",
+  "siteURL": "https://rinenstudio.github.io/constellation-curriculum/",
+  "feedURL": "https://rinenstudio.github.io/constellation-curriculum/au-primary-v9/catalog.json",
+  "statusURL": "https://rinenstudio.github.io/constellation-curriculum/status.json",
+  "catalogID": "au-primary-v9",
+  "publisher": "App curriculum publishing team",
+  "hosting": "GitHub Pages / GitHub Actions",
+  "environment": "curriculum-feed",
+  "access": "Public downloads; repository writers publish through checked pull requests",
+  "initialReviewStatus": "Publisher review pending",
+  "configuredOn": "2026-12-03"
+}

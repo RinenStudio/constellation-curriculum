@@ -8,7 +8,8 @@ Publishing tools and the guide are public in this dedicated feed repository.
 
 ## Connect a device
 
-Use the direct HTTPS URL recorded in `deployment.json`. In the app, open Teaching
+Use the [direct HTTPS feed](https://rinenstudio.github.io/constellation-curriculum/au-primary-v9/catalog.json)
+recorded in `deployment.json`. In the app, open Teaching
 Setup → Manage Curriculum Packs → Curriculum Delivery and Maintenance, enter the
 feed URL and choose **Check Catalog Updates**. Review and apply the catalog, then
 review and install individual packs. Use the same URL on every device; source URLs
@@ -90,6 +91,13 @@ The current GitHub owner can publish. Repository administrators can grant team
 access later; no new collaborators were invited during setup. Named content
 reviews are supplied assertions, not verified professional credentials.
 Transport uses HTTPS; catalogs are not cryptographically publisher-signed.
+
+The `main` branch requires a pull request, an up-to-date branch and the successful
+**Validate curriculum feed** check from GitHub Actions, including for administrators.
+Force pushes and branch deletion are blocked. The deployment environment permits
+only `main`. With one maintainer, a second GitHub approval is not required; the owner
+can review and merge a checked pull request. Add an independent approval requirement
+in branch protection when a second team reviewer is available.
 
 The feed identity intentionally retains the bundled publisher string to keep
 existing devices compatible. Rinen Studio controls delivery through this repository.
